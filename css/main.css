@@ -1576,6 +1576,13 @@ textarea {
   margin-top: var(--space-md);
 }
 
+.form-optional {
+  font-weight: 400;
+  color: var(--color-text-muted);
+  font-size: 0.85em;
+  margin-left: 0.35em;
+}
+
 /* Footer */
 .site-footer {
   background:

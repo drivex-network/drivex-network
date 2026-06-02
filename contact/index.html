@@ -98,11 +98,12 @@
                 <h2>Contact form</h2>
             </div>
             <p class="lead" style="max-width:40rem">Please include sufficient context so your message can be routed to
-                the appropriate program team.</p>
-            <form class="form-grid" action="#" method="post" onsubmit="return false;">
+                the appropriate program team. Submitting the form opens your default email client with the message
+                pre-filled to <a href="mailto:jiaqima@ucla.edu">jiaqima@ucla.edu</a>.</p>
+            <form id="contact-form" class="form-grid">
                 <div>
                     <label for="topic">Topic</label>
-                    <select id="topic" name="topic">
+                    <select id="topic" name="topic" required>
                         <option>General</option>
                         <option>Workshops</option>
                         <option>Grand Challenge</option>
@@ -112,19 +113,56 @@
                 </div>
                 <div>
                     <label for="name">Name</label>
-                    <input id="name" name="name" type="text" autocomplete="name"/>
+                    <input id="name" name="name" type="text" autocomplete="name" required/>
                 </div>
                 <div>
                     <label for="email">Email</label>
-                    <input id="email" name="email" type="email" autocomplete="email"/>
+                    <input id="email" name="email" type="email" autocomplete="email" required/>
+                </div>
+                <div>
+                    <label for="affiliation">Affiliation <span class="form-optional">(optional)</span></label>
+                    <input id="affiliation" name="affiliation" type="text" autocomplete="organization"/>
                 </div>
                 <div>
                     <label for="msg">Message</label>
-                    <textarea id="msg" name="message"></textarea>
+                    <textarea id="msg" name="message" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width:fit-content;border:none">Submit</button>
+                <button type="submit" class="btn btn-primary" style="width:fit-content;border:none">Send via email</button>
             </form>
-            <p class="form-note">Form submission is currently offline in this preview build.</p>
+            <p class="form-note">If your email client doesn't open, write to <a href="mailto:jiaqima@ucla.edu">jiaqima@ucla.edu</a> directly.</p>
+            <script>
+              (function () {
+                var form = document.getElementById('contact-form');
+                if (!form) return;
+                form.addEventListener('submit', function (e) {
+                  e.preventDefault();
+                  var topic = (document.getElementById('topic').value || 'General').trim();
+                  var name = (document.getElementById('name').value || '').trim();
+                  var email = (document.getElementById('email').value || '').trim();
+                  var affiliation = (document.getElementById('affiliation').value || '').trim();
+                  var message = (document.getElementById('msg').value || '').trim();
+
+                  var subject = '[DriveX] ' + topic + (name ? ' \u2014 ' + name : '');
+                  var lines = [
+                    'Topic: ' + topic,
+                    'Name: ' + name,
+                    'Email: ' + email
+                  ];
+                  if (affiliation) lines.push('Affiliation: ' + affiliation);
+                  lines.push('');
+                  lines.push('Message:');
+                  lines.push(message);
+                  lines.push('');
+                  lines.push('---');
+                  lines.push('Sent from the DriveX contact form.');
+
+                  var mailto = 'mailto:jiaqima@ucla.edu'
+                    + '?subject=' + encodeURIComponent(subject)
+                    + '&body=' + encodeURIComponent(lines.join('\n'));
+                  window.location.href = mailto;
+                });
+              })();
+            </script>
         </div>
     </section>
 </main>
